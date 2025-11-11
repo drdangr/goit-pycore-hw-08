@@ -428,7 +428,9 @@ def birthdays(args: List[str], book: AddressBook) -> str:
 # ГОЛОВНИЙ ЦИКЛ
 # =================
 def main(filename: str = DEFAULT_STORAGE_FILE) -> None:
-    book = load_data(filename)
+    print("Loading data...")
+    book = load_data(filename) # завантаження даних при запуску
+
     print("Welcome to the assistant bot!")
     try:
         while True:
@@ -474,7 +476,8 @@ def main(filename: str = DEFAULT_STORAGE_FILE) -> None:
     except KeyboardInterrupt:
         print("\nGood bye!")
     finally:
-        save_data(book, filename)
+        print("Saving data...")
+        save_data(book, filename) # збереження даних при виході
 
 
 if __name__ == "__main__":
